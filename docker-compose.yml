@@ -1,0 +1,12 @@
+services:
+  active-defense:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: active-defense:latest
+    container_name: active-defense
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./logs:/app/logs
+    command: ["-m", "small", "-s"]

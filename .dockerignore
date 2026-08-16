@@ -1,0 +1,16 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+logs/
+convergence_latest.png
+rewardpie_latest.png
+log_latest.txt
+.dockerignore
+Dockerfile
+docker-compose.yml
+README.md
