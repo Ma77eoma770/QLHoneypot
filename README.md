@@ -35,12 +35,59 @@ AIproj/
 
 ## Guida Rapida all'Esecuzione
 
-È possibile eseguire il progetto sia **in locale** che tramite **Docker / Docker Compose**.
+Il progetto può essere eseguito principalmente tramite **Docker / Docker Compose** (metodo consigliato e a zero configurazione) oppure direttamente **in locale con Python**.
 
-### Opzione 1: Esecuzione Locale (Python)
+### Opzione 1: Esecuzione tramite Docker e Docker Compose (Consigliata e Predefinita)
+
+> [!TIP]
+> **Zero configurazione richiesta:** non è necessario installare Python, né configurare librerie grafiche o gestire ambienti virtuali sul tuo computer. Serve unicamente **Docker** (o Docker Desktop). Tutti i grafici e i report vengono salvati automaticamente nella cartella locale `./logs/`.
+
+#### 1. Esecuzione Automatica Rapida (1 solo comando)
+Avvia la simulazione predefinita in modalità veloce (**`small`** a 5.000 episodi):
+
+```bash
+docker compose up --build
+```
+
+#### 2. Esecuzione Interattiva con Menu a Schermo (`-i`)
+Per scegliere a video la modalità di addestramento (`small`, `medium`, `large`) e le impostazioni:
+
+```bash
+docker compose run --rm active-defense -i
+```
+
+#### 3. Esecuzione Diretta con Argomenti
+Per lanciare direttamente configurazioni personalizzate da terminale senza passare per il menu:
+
+```bash
+# Modalità Medium (25.000 episodi)
+docker compose run --rm active-defense -m medium
+
+# Modalità Large (100.000 episodi) saltando l'addestramento Direct Random
+docker compose run --rm active-defense -m large -s
+```
+
+#### 4. (Opzionale) Esecuzione con Docker CLI puro (senza Compose)
+
+```bash
+# Build dell'immagine Docker
+docker build -t active-defense .
+
+# Esecuzione del menu interattivo
+docker run -it --rm -v $(pwd)/logs:/app/logs active-defense -i
+
+# Esecuzione diretta non-interattiva
+docker run --rm -v $(pwd)/logs:/app/logs active-defense -m small -s
+```
+
+---
+
+### Opzione 2: Esecuzione Locale (Python)
+
+Da utilizzare solo se preferisci sviluppare o eseguire direttamente l'ambiente Python sul tuo sistema operativo.
 
 #### 1. Prerequisiti
-Assicurati di avere installato **Python 3.9+** ed `pip`.
+Assicurati di avere installato **Python 3.9+** e `pip`.
 
 #### 2. Installazione delle dipendenze
 Crea un ambiente virtuale e installa le librerie necessarie:
@@ -56,10 +103,8 @@ pip install -r requirements.txt
 ```
 
 #### 3. Avvio dell'Addestramento
-Puoi avviare l'addestramento direttamente tramite l'entrypoint della radice:
-
 ```bash
-# Esecuzione rapida (Modalità Small - 5.000 episodi, saltando l'addestramento Direct Random)
+# Esecuzione rapida (Modalità Small - 5.000 episodi, skip Direct Random)
 python main.py -m small -s
 
 # Esecuzione completa (Modalità Medium - 25.000 episodi)
@@ -67,61 +112,9 @@ python main.py -m medium
 
 # Esecuzione estesa (Modalità Large - 100.000 episodi)
 python main.py -m large
-```
 
-In alternativa, se non vengono specificati argomenti da riga di comando, il programma avvierà un **menu interattivo**:
-
-```bash
+# Menu interattivo
 python main.py
-```
-
----
-
-### Opzione 2: Esecuzione tramite Docker e Docker Compose (Consigliata)
-
-Un'immagine Docker preconfigurata consente di eseguire immediatamente l'applicazione in qualsiasi ambiente isolato, senza dover configurare dipendenze o librerie grafiche sul sistema ospitante.
-
-#### 1. Esecuzione Automatica Predefinita (Default)
-
-Se vuoi avviare rapidamente l'addestramento automatico predefinito (modalità `small` a 5.000 episodi) in un solo comando non-bloccante:
-
-```bash
-# Build ed esecuzione automatica predefinita
-docker compose up --build
-```
-
-#### 2. Esecuzione Interattiva con Menu a Schermo (`-i`)
-
-Se vuoi scegliere a schermo la modalità di addestramento (`small`, `medium`, `large`) ed i parametri tramite il menu interattivo:
-
-```bash
-# Avvio del menu interattivo a schermo
-docker compose run --rm active-defense -i
-```
-
-#### 3. Esecuzione con argomenti diretti via Docker Compose
-
-Se desideri specificare la modalità direttamente da riga di comando:
-
-```bash
-# Esecuzione diretta in modalità Medium (25.000 episodi)
-docker compose run --rm active-defense -m medium
-
-# Esecuzione diretta in modalità Large saltando il Direct Random
-docker compose run --rm active-defense -m large -s
-```
-
-#### 4. Build ed Esecuzione manuale con Docker CLI
-
-```bash
-# Build dell'immagine Docker
-docker build -t active-defense .
-
-# Esecuzione del menu interattivo con Docker CLI
-docker run -it --rm -v $(pwd)/logs:/app/logs active-defense -i
-
-# Esecuzione diretta non-interattiva
-docker run --rm -v $(pwd)/logs:/app/logs active-defense -m small -s
 ```
 
 ---
